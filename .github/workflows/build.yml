@@ -1,0 +1,12 @@
+on: [push]
+jobs:
+  exe:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+      - run: pip install pyinstaller && pyinstaller --onefile --add-data "sigmasigma.png;." shit.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: shit-exe
+          path: dist/shit.exe
